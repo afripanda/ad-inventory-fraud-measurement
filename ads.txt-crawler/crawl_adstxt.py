@@ -105,9 +105,11 @@ def main():
     
     # Read list of websites to crawl
     sites_to_crawl = read_websites_to_crawl(input_filepath)
-    
-    sites_to_crawl = list(set(sites_to_crawl).difference(set(crawled)))
-    print(len(sites_to_crawl))
+
+    # Remove empty strings and duplicates
+    sites_to_crawl = [site for site in sites_to_crawl if site.strip()]
+    sites_to_crawl = list(set(sites_to_crawl))
+    print(f"Total websites to crawl: {len(sites_to_crawl)}")
 
     # Instantiate chromedriver
     web_driver = get_chromedriver()
